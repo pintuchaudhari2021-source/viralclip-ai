@@ -1,0 +1,54 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+html.dark,
+html.dark body {
+  background: #07060d;
+  color: #e9e6ff;
+}
+html.light {
+  color-scheme: light;
+}
+html.light,
+html.light body {
+  background: #f5f3ff;
+  color: #181028;
+}
+
+@layer components {
+  .glass {
+    @apply bg-white/[0.04] backdrop-blur-xl border border-white/10 rounded-2xl;
+  }
+  html.light .glass {
+    @apply bg-white/80 border-purple-200/80 shadow-sm;
+  }
+  .btn-gradient {
+    @apply bg-gradient-brand text-white font-semibold rounded-xl px-6 py-3 shadow-glow
+           hover:brightness-110 active:scale-[0.99] transition disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+  .btn-ghost {
+    @apply border border-white/15 rounded-xl px-5 py-3 hover:bg-white/5 transition;
+  }
+  html.light .btn-ghost {
+    @apply border-purple-300 text-purple-950 hover:bg-purple-100;
+  }
+  .input-dark {
+    @apply w-full bg-white/[0.04] border border-white/10 rounded-xl px-4 py-3
+           placeholder:text-white/40 focus:outline-none focus:ring-2 focus:ring-brand-500 transition;
+  }
+  html.light .input-dark {
+    @apply bg-white border-purple-200 text-slate-900 placeholder:text-slate-400;
+  }
+}
+
+@keyframes floatSlow {
+  0%, 100% { transform: translateY(0px) scale(1); }
+  50% { transform: translateY(-16px) scale(1.04); }
+}
+.animate-float-slow {
+  animation: floatSlow 9s ease-in-out infinite;
+}
